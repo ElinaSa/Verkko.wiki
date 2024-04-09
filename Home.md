@@ -1,0 +1,19 @@
+# TCP/IP-verkon periaate
+
+Kuvassa on kuvattu verkon ydinpalvelut yhden koneen kannalta. Kone on Windows 10 -käyttöjärjestelmää käyttävä työasema. Kaaviossa on koneen TCP/IP-asetusten ikkuna ja siihen liittyvät palvelimet, joiden IP-osoitteet on saatu DHCP-palvelimelta.
+
+## DHCP-palvelu
+Nykyaikaisissa koti- ja yritysverkoissa työasemat saavat tarvitsemansa asetukset **Dynamic Host Configuration Protocol**-protokollaa (DHCP)käyttävältä palvelimelta. Se antaa työasemille tyypillisesti seuraavat asetukset:
+
+* IP-osoite
+* IP-osoitteen verkko- ja koneosaan jakava verkkolaite (maski)
+* Lähimmän reitittimen IP-osoite eli ns. oletusyhdyskäytävä (Default Gateway) 
+* Internet-nimipalvelinten (Domain Name Service, DNS) IP-osoitteet
+
+Asetuksissa voi olla myös runsaasti muita koneen toimintaan vaikuttavia asetuksia, mutta yleensä edellä luetellut asetukset riittävät. Nykyisin on käytössä rinnakkain IPv4 ja IPv6 -osoitteet. Palvelin voi jakaa molempia tai useimmin ainoastaan IPv4 -osoitteita.
+
+### DHCP-palvelun toiminta
+Käynnistyessään työasema lähettää kaikille lähiverkon koneille osoitetun **DHPC Discovery**-viestin. Jos verkosta löytyy DHCP-palvelin, se vastaa viestiin **DHCP offer**-viestillä, jossa se tarjoaa koneelle IP-asetuksia. Viestin saatuaan työasema lähettää **DHCP Request**-viestin, jolla se tilaa tarjotut asetukset. Lopullisesti asetukset ovat käytettävissä, kun DHCP-palvelin vahvistaa ne **DHCP Acknowledgement**-viestillä.
+
+Työasema saa asetukset käyttöönsä vain määräajaksi (lease time), joka vaihtelee tyypillisesti puolesta tunnista useisiin vuorokausiin. Kun puolet määräajasta on kulunut, työasema yrittää uusia saamansa asetukset lähettämällä DHCP Request-viestin. Jos palvelin vastaa siihen DHCP Acknowledgement -viestillä asetusten käyttöä voidaan jatkaa. Jos palvelimen asetuksia on muutettu, se vastaa **DHCP Not Acknowledged** -viestillä. Silloin vanhojen asetusten käyttöä ei voi enää jatkaa ja asetusten haku alkaa alusta. Näin tehdään myös jos palvelimelta ei saada mitään viestiä.
+
