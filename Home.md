@@ -53,8 +53,9 @@ Silloin kuin palvelin ja työasema sijaitsevat eri verkoissa liikenne menee peri
 3. Yhdistetään oma maski iltalehden IP-osoitteeseen jolloin saadaan verkon osoitteeksi `13.33.243.0`
 4. Koska verkko-osat eivät ole samoja, liikenne pitää mennä reitittimen kautta
 5. Haetaan omista IP-asetuksista reitittimen (oletusyhdyskäytävä, default gateway) IP-osoite, joka on `192.168.253.1`
-6. Kysytään ARP-kyselyllä, mitä MAC-osoitetta `192.168.253.1` käyttää
+6. Kysytään ARP-kyselyllä, mitä MAC-osoitetta reititin `192.168.253.1` käyttää
 7. Tallennetaan vastaus ARP-välimuistiin
+8. Lähetetään viesti reitittimen MAC-osoitteeseen
 
 ### Oktetit ja maskit
 Oktetilla tarkoitetaan 8 bitin muodostamaa kuviota (bit pattern). Kyseessä on binaarimuotoinen esitys, mutta koska luvuista tulee pitkiä, käytetään lyhyempiä muotoja eli kymmenjärjestelmän (desimaali) tai 16-järjestelmän lukuja (heksadesimaali).
