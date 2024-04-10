@@ -54,7 +54,7 @@ Silloin kuin palvelin ja työasema sijaitsevat eri verkoissa liikenne menee peri
 4. Koska verkko-osat eivät ole samoja, liikenne pitää mennä reitittimen kautta
 5. Haetaan omista IP-asetuksista reitittimen (oletusyhdyskäytävä, default gateway) IP-osoite, joka on `192.168.253.1`
 6. Kysytään ARP-kyselyllä, mitä MAC-osoitetta reititin `192.168.253.1` käyttää
-7. Tallennetaan vastaus ARP-välimuistiin
+7. Tallennetaan vastaus `c8-cb-b8-de-6b-00`ARP-välimuistiin
 8. Lähetetään viesti reitittimen MAC-osoitteeseen
 
 ### Oktetit ja maskit
