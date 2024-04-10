@@ -79,4 +79,7 @@ Julkisilla IP-osoitteilla voi käyttää suoraan internet-liikenteessä. Käytet
 
 | Luokka | Osoite-alueet |
 | --- | --- |
+A | 10.0.0.0
+B | 172.16.-31.0.0
+C | 192.168.0 - 255.0
 
