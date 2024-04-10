@@ -68,6 +68,11 @@ C | 192.0.0.0 - 223.255.255.255 | 254
 D | 224.0.0.0 - 239.255.255.255 | Ryhmäosoitteet (multicast)
 E | 240.0.0.0 - 254.255.255.255 | Kokeilut ja protokollakehitys
 
+(D- ja E-luokat voimme käytännössä unohtaa. A, B ja C -luokilla on meille jotain merkitystä.)
+
 Luokallisten osoitteiden ongelmana on joko liian suuri tai liian pieni konemäärä verkkoa kohden. Tästä syystä siirryttiin  käyttämään erillistä maskia, joka mahdollistaa vapaan verkko- ja koneosan muodostamisen. Menetelmään viitataan usein termillä CIDR (Classless Inter Domain Routing).
 
-IP-osoite tarvitaan mysö pelkälle verkolle ilman koneita. Se osoite, jossa koneosassa on pelkästään 0-bittejä on verkon osoite. Lisäksi tarvitaan yhteinen osoite verkon kaikille koneille. Sitä kutsutaan levitysosoitteeksi (broadcast). osoite, jossa kaikki konebitit ovat 1-bittejä, on verkon levitysosoite. Esim. luokan verkossa `192.168.253.255` osoitteeseen lähetetty viesti menee verkon kaikille koneille. Tarkkaan ottaen tämä on ns. suunnattu levitysviesti (direct broadcast). Yleislevitysviesti käyttää osoitteena **255.255.255.255**-osoitetta. Kun kone etsii DHPC-palvelinta, se käyttää tätä osoitetta, koska sillä ei ole vielä mitään tietoja verkosta, jossa se on.
+IP-osoite tarvitaan myös pelkälle verkolle ilman koneita. Se osoite, jossa koneosassa on pelkästään 0-bittejä on verkon osoite. Lisäksi tarvitaan yhteinen osoite verkon kaikille koneille. Sitä kutsutaan levitysosoitteeksi (broadcast). osoite, jossa kaikki konebitit ovat 1-bittejä, on verkon levitysosoite. Esim. luokan verkossa `192.168.253.0`on verkon osoite. `192.168.253.255` osoitteeseen lähetetty viesti menee verkon kaikille koneille. Tarkkaan ottaen tämä on ns. suunnattu levitysviesti (direct broadcast). Yleislevitysviesti käyttää osoitteena `255.255.255.255`-osoitetta. Kun kone etsii DHPC-palvelinta, se käyttää tätä osoitetta, koska sillä ei ole vielä mitään tietoja verkosta, jossa se on.
+
+### Julkiset ja yksityiset osoitteet
+Julkisilla IP-osoitteilla voi käyttää suoraan internet-liikenteessä. Käytettävät IP-osoitteet on ostettava ja rekisteröitävä. Koska julkisten IPv4-osoitteiden pelättiin loppuvan määriteltiin IPv6-standardi, jossa osoitteen pituus on 128 bittiä ja johon sisältyy suoraan MAC-osoite.
