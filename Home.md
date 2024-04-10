@@ -2,7 +2,9 @@
 
 Kuvassa on kuvattu verkon ydinpalvelut yhden koneen kannalta. Kone on Windows 10 -käyttöjärjestelmää käyttävä työasema. Kaaviossa on koneen TCP/IP-asetusten ikkuna ja siihen liittyvät palvelimet, joiden IP-osoitteet on saatu DHCP-palvelimelta.
 
-KUVA1
+![image](https://github.com/ElinaSa/Verkko/assets/156064412/47152b13-4544-42b0-99ff-6f8e04ef5c88)
+
+Kuva kopioitu opettajan repositoriosta https://github.com/Raision-seudun-koulutuskuntayhtyma/Verkko/wiki
 
 ## DHCP-palvelu
 Nykyaikaisissa koti- ja yritysverkoissa työasemat saavat tarvitsemansa asetukset **Dynamic Host Configuration Protocol**-protokollaa (DHCP)käyttävältä palvelimelta. Se antaa työasemille tyypillisesti seuraavat asetukset:
