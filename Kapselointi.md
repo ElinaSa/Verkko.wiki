@@ -4,11 +4,12 @@ Tietoliikenteessä käytetään useita erilaisia standardeja määrittelemään 
 ## OSI-malli
 ISO:n OSI-malli (Open Systems Interconnection Reference Model) suunniteltiin alun perin standardiksi, mutta käytännössä se on viitekehys toimintojen kuvaamiseen. OSI-malli koostuu 7 kerroksesta, joista kukin hoitaa yhden tehtävän. TCP/IP ei ole mallin mukainen, mutta useimmissa dokumenteissa viitataan vastaaviin OSI-kerrosten numeroihin, jolloin niiden summittaisesta osaamista on hyötyä.
 
-| Numero | Englanti | Suomi | Tehtävät |
-|---|---|---|---|
-7 | Application | Sovellus | Varsinaiset ohjelmiston toiminnot
-6 | Presentation | Esitystapa | Koodijärjestelmät, pakkaus ja salaus
-5 | Session | Istunto | Kirjautuminen ja käyttäjähallinta
-4 | Transport | Kuljetus | Miten datavirta pilkotaan lähetysyksiköiksi
-3 | Network | Verkko | Miten reititys ja liikenteen priorisointi hoidetaan
-2 | Datalink | Siirtoyhteys | Miten 
+| Numero | Englanti | Suomi | Tehtävät | Laite |
+|---|---|---|---|---|
+7 | Application | Sovellus | Varsinaiset ohjelmiston toiminnot | Tietokone
+6 | Presentation | Esitystapa | Koodijärjestelmät, pakkaus ja salaus | Tietokone
+5 | Session | Istunto | Kirjautuminen ja käyttäjähallinta | Tietokone
+4 | Transport | Kuljetus | Miten datavirta pilkotaan lähetysyksiköiksi | Tietokone
+3 | Network | Verkko | Miten reititys ja liikenteen priorisointi hoidetaan | Reititin
+2 | Datalink | Siirtoyhteys | Lähiverkkoliikenteen kehysten muodostus | Kytkin ja verkkokortit / tukiasemat
+1 | Physical | Fyysinen | Kaapelit, liittimet ja sähköiset arvot | Yleiskaapelointi (EN50173 standardi)
