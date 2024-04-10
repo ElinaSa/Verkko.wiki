@@ -1,10 +1,10 @@
 # TCP/IP-verkon periaate
 
-Kuvassa on kuvattu verkon ydinpalvelut yhden koneen kannalta. Kone on Windows 10 -käyttöjärjestelmää käyttävä työasema. Kaaviossa on koneen TCP/IP-asetusten ikkuna ja siihen liittyvät palvelimet, joiden IP-osoitteet on saatu DHCP-palvelimelta.
-
 ![image](https://github.com/ElinaSa/Verkko/assets/156064412/47152b13-4544-42b0-99ff-6f8e04ef5c88)
 
 Kuva kopioitu opettajan repositoriosta https://github.com/Raision-seudun-koulutuskuntayhtyma/Verkko/wiki
+
+Kuvassa on kuvattu koulun verkon ydinpalvelut yhden luokassa olevan koneen kannalta. Kone on Windows 11 -käyttöjärjestelmää käyttävä työasema. Kaaviossa on koneen TCP/IP-asetusten ikkuna ja siihen liittyvät palvelimet, joiden IP-osoitteet on saatu DHCP-palvelimelta.
 
 ## DHCP-palvelu
 Nykyaikaisissa koti- ja yritysverkoissa työasemat saavat tarvitsemansa asetukset **Dynamic Host Configuration Protocol**-protokollaa (DHCP)käyttävältä palvelimelta. Se antaa työasemille tyypillisesti seuraavat asetukset:
