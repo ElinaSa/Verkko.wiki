@@ -85,7 +85,11 @@ A | 10.0.0.0
 B | 172.16.-31.0.0
 C | 192.168.0 - 255.0
 
-Yksityisistä IP-osoitteista ei voi liikennöidä suoraan internettiin.Yksityinen IP-osoite on muutettava julkiseksi IP-osoitteeksi liikenteen mahdollistamiseksi. Tämä tehdään osoitteenkääntöpalvelun avulla. Palvelusta käytetään usein lyhennettä NAT (Network Address Translation). Pienissä yrityksissä ja kotiverkoissa kyseessä on yleensä NAPT (Network Address and Port Translation), josta käytetään myös PAT (Port-Address Translation).
+Yksityisistä IP-osoitteista ei voi liikennöidä suoraan internettiin. Yksityinen IP-osoite on muutettava julkiseksi IP-osoitteeksi liikenteen mahdollistamiseksi. Tämä tehdään osoitteenkääntöpalvelun avulla. Palvelusta käytetään usein lyhennettä NAT (Network Address Translation). Pienissä yrityksissä ja kotiverkoissa kyseessä on yleensä NAPT (Network Address and Port Translation), josta käytetään myös PAT (Port-Address Translation).
 
 #### Socket
 TCP/IP-verkossa työasema muodostaa yhteyden palvelimeen IP-osoitteen ja palvelinsovelluksen käyttämän vakioidun porttinumeron perusteella. Esim. HTTP-protokolla käyttää TCP-porttia 80, SQL Server käyttää TCP-porttia 1433 ja PostgreSQL TCP-porttia 5432.
+
+KUVA3
+
+Kun työasema haluaa muodostaa yhteyden palvelimeen sen pitää tietää etukäteen, mitä porttia palvelinsovellus käyttää (kuuntelee, listen) ja selvittää DNS-palvelimen kautta palvelimen IP-osoite. IP-osoite ja porttinumero yhdessä käytettävän kuljetustason protokollan kanssa muodostavat ns. socketin. Microsoft SQL Serverin tapauksessa kuljetustason protokollana on TCP (Transmission Control Protocol) ja porttinumerona oletuksena 1433. Yhteyden muodostuksen yhteydessä työasema kertoo oman socketinsa tiedot: IP-osoitteen ja porttinumeron. Työaseman porttinumerot ovat dynaamisia. Porttinumeroiksi ilmoitetaan jokin käyttämätön portti (>1024). Tästä palvelin tietää mihin IP-osoitteeseen ja TCP-porttiin vastaukset pitää lähettää.
