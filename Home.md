@@ -53,3 +53,20 @@ Desimaali osoite (dot notation) | 179 | 123 | 65 | 100
 Binääriosoite | 1011 0011 | 0111 1011 | 0100 0001 | 0110 0100 |
 Binäärimaski | 1111 1111 | 1111 1111 | 1111 1111 | 0000 0000 |
 Desimaalimaski | 255 | 255 | 255 | 0
+
+Maskin tarkoituksena on kertoa, kuinka monta bittiä osoitteesta kuuluu verkko-osaan. Windowsissa on perinteisesti suosittu tapaa, jossa muutetaan bittimaski desimaaliluvuksi okteteittain. Muissa käyttöjärjestelmissä kerrotaan yksinkertaisesti montako bittiä kuuluu verkko-osaan. Maskissa pitää aina olla katkeamaton 1-bittien ketju, jota seuraa katkeamaton 0-bittien ketju.
+
+### Luokalliset ja luokattomat osoitteet
+Alun perin IP-osoitteiden yhteydessä ei käytetty maskeja lainkaan (Class based addressing scheme). IP-osoitteet jaettiin osoiteluokkiin:
+
+| Luokka | Mistä - Mihin | Konemäärä / verkko |
+| --- | --- | --- |
+A | 1.0.0.0 - 127.255.255.255 | 16 milj.
+B | 128.0.0.0 - 191.255.255.255 | 65 534
+C | 192.0.0.0 - 223.255.255.255 | 254
+D | 224.0.0.0 - 239.255.255.255 | Ryhmäosoitteet (multicast)
+E | 240.0.0.0 - 254.255.255.255 | Kokeilut ja protokollakehitys
+
+Luokallisten osoitteiden ongelmana on joko liian suuri tai liian pieni konemäärä verkkoa kohden. Tästä syystä siirryttiin  käyttämään erillistä maskia, joka mahdollistaa vapaa verkko- ja koneosan muodostamisen. Menetelmään viitataan usein termillä CIDR (Classless Inter Domain Routing).
+
+IP-osoite tarvitaan mysö pelkälle verkolle ilman koneita. Se osoite, jossa koneosassa on pelkästään 0-bittejä on verkon osoite. Lisäksi tarvitaan yhteinen osoite verkon kaikille koneille. Sitä kutsutaan levitysosoitteeksi (broadcast). osoite, jossa kaikki konebitit ovat 1-bittejä, on verkon levitysosoite. Esim. luokan verkossa `192.168.253.255`
