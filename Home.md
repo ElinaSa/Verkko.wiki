@@ -99,4 +99,4 @@ Pienyrityksellä ja kotikäyttäjällä on yleensä vain yksi julkinen IP-osoite
 
 | Alkuperäinen lähettäjä | Alkuperäinen vastaanottaja | Muunnettu lähettäjä | 
 | --- | --- | --- |
-192.168.1.130:23482 | 135.181.140.230:447 | 
+192.168.253.50:23482 | 135.181.140.230:447 | 62.183.143.129:50001
