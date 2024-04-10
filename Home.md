@@ -67,6 +67,6 @@ C | 192.0.0.0 - 223.255.255.255 | 254
 D | 224.0.0.0 - 239.255.255.255 | Ryhmäosoitteet (multicast)
 E | 240.0.0.0 - 254.255.255.255 | Kokeilut ja protokollakehitys
 
-Luokallisten osoitteiden ongelmana on joko liian suuri tai liian pieni konemäärä verkkoa kohden. Tästä syystä siirryttiin  käyttämään erillistä maskia, joka mahdollistaa vapaa verkko- ja koneosan muodostamisen. Menetelmään viitataan usein termillä CIDR (Classless Inter Domain Routing).
+Luokallisten osoitteiden ongelmana on joko liian suuri tai liian pieni konemäärä verkkoa kohden. Tästä syystä siirryttiin  käyttämään erillistä maskia, joka mahdollistaa vapaan verkko- ja koneosan muodostamisen. Menetelmään viitataan usein termillä CIDR (Classless Inter Domain Routing).
 
 IP-osoite tarvitaan mysö pelkälle verkolle ilman koneita. Se osoite, jossa koneosassa on pelkästään 0-bittejä on verkon osoite. Lisäksi tarvitaan yhteinen osoite verkon kaikille koneille. Sitä kutsutaan levitysosoitteeksi (broadcast). osoite, jossa kaikki konebitit ovat 1-bittejä, on verkon levitysosoite. Esim. luokan verkossa `192.168.253.255`
