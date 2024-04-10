@@ -32,17 +32,31 @@ Internetissä tietokoneiden nimet ovat hierarkkisia. Täydellisesti muodostettu 
 Suuremmissa organisaatioissa saattaa olla useita reitittimien erottamia lähiverkkoja, joissa käytetään **NetBIOS**-nimiä. Ne ovat ei-hierarkkisia konenimiä. Tyypillinen esimerkki voisi olla SQL Server -tietokantapalvelimen instanssinimi. `\\SERVER1\SQLEXPRESS`. Nimi vastaavia IP-osoitteita voi tallentaa **Windows Internet Name Services**-palvelimelle. Jos Sellainen on käytössä DHCP-palvelin kertoo osoitteen työasemille.
 
 ## Reititys
-Koneen paikallisessa lähiverkossa käymä liikenne perustuu fyysisiin osoitteisiin eli ns. MAC-osoitteisiin (Media Access Control). Kun työasema haluaa muodostaa yhteyden palvelimeen selvitetään ensin, mitä IP-osoitetta palvelin käyttää. Yleensä tieto saadaan DNS-palvelimelta. Seuraavaksi selvitetään kuuluvatko työasema ja palvelin samaan lähiverkkoon. se tehdään vertaamalla omaa IP-osoitetta ja maskia palvelimen IP-osoitteeseen. Jos verkko-osat molemmissa osoitteissa ovat samat, molemmat koneet kuuluvat samaan lähiverkkoon ja ne voivat keskustella keskenään.
+Koneen paikallisessa lähiverkossa käymä liikenne perustuu fyysisiin osoitteisiin eli ns. MAC-osoitteisiin (Media Access Control). Kun työasema haluaa muodostaa yhteyden palvelimeen selvitetään ensin, mitä IP-osoitetta palvelin käyttää. Yleensä tieto saadaan DNS-palvelimelta. 
 
-Esim. halutaan muodostaa yhteys tietokantapalvelimeen sql1.starsoft.intra``:
+### Reititys -koneet  samassa verkossa
+Seuraavaksi selvitetään kuuluvatko työasema ja palvelin samaan lähiverkkoon. se tehdään vertaamalla omaa IP-osoitetta ja maskia palvelimen IP-osoitteeseen. Jos verkko-osat molemmissa osoitteissa ovat samat, molemmat koneet kuuluvat samaan lähiverkkoon ja ne voivat keskustella keskenään.
+
+Esim. halutaan muodostaa yhteys tietokantapalvelimeen `sql1.starsoft.intra`:
 1. Katsotaan omista IP-asetuksista DNS-palvelimen IP-osoite ja kysytään siltä palvelimen IP-osoitetta
 2. DNS-palvelin vastaa, että tietokantapalvelin löytyy IP-osoitteesta `192.168.253.10` (.10 on keksitty osoite)
 3. Saatua osoitetta verrataan omaan osoitteeseen `192.168.253.50/24`. Siinä 24 ensimmäistä bittiä kuuluu samaan osoitteen verkko-osaan, jolloin verkoksi tulee `192.168.253.0`eli kolme ensimmäistä pisteiden erottamaa **oktettia** muodostavat verkko-osan, viimeisen oktetin jäädessä koneen osoitteeksi ko. verkon sisällä. Jos oma maski (24) yhdistetään palvelimen osoitteeseen, sillä on sama verkko-osa. Tästä päätellään, että molemmat koneet sijaitsevat samassa lähiverkossa (Local Area Network, LAN).
 4. Koska koneet ovat samassa verkossa pitää selvittää palvelimen MAC-osoite. Se saadaan selville **Address Resolution Protocol**:n avulla lähettämällä ns. ARP-kysely kaikille lähiverkon koneille "192.168.196.10 kerro MAC-osoitteesi". Kone jolla on tuo osoite, vastaa ja kertoo oman MAC-osoitteensa tyyliin "192.168.196.10 on A0-00-5D-36-FF-D2"
 5. Työasema tallentaa tämän tiedon omaan ARP-välimuistiinsa (Windows-koneessa 4 min. ajaksi).
-6. Työasema lähettää viestin tähän osoitteeseen,jonka lähiverkon kytkin välittää oikeaan kaapeliin.
+6. Työasema lähettää viestin tähän osoitteeseen, jonka lähiverkon kytkin välittää oikeaan kaapeliin.
 
-### Oktetti
+### Reititys -koneet eri verkossa
+Silloin kuin palvelin ja työasema sijaitsevat eri verkoissa liikenne menee perille loogisten eli IP-osoitteiden perusteella. Myös MAC-osoite tarvitaan, mutta nyt selvitetään lähimmän reitittimen (Next Hop Router) MAC-osoite. Esim. halutaan lukea iltalehden uutiset: 
+
+1. Haetaan DNS-palvelimelta www.iltalehti.fi:n IP-osoite `13.33.243.70`
+2. Otetaan oma IP-osoite ja maski (`/24`), joista saadaan verkon osoitteeksi `192.168.253.0`
+3. Yhdistetään oma maski iltalehden IP-osoitteeseen jolloin saadaan verkon osoitteeksi `13.33.243.0`
+4. Koska verkko-osat eivät ole samoja, liikenne pitää mennä reitittimen kautta
+5. Haetaan omista IP-asetuksista reitittimen (oletusyhdyskäytävä, default gateway) IP-osoite, joka on `192.168.253.1`
+6. Kysytään ARP-kyselyllä, mitä MAC-osoitetta `192.168.253.1` käyttää
+7. Tallennetaan vastaus ARP-välimuistiin
+
+### Oktetit ja maskit
 Oktetilla tarkoitetaan 8 bitin muodostamaa kuviota (bit pattern). Kyseessä on binaarimuotoinen esitys, mutta koska luvuista tulee pitkiä, käytetään lyhyempiä muotoja eli kymmenjärjestelmän (desimaali) tai 16-järjestelmän lukuja (heksadesimaali).
 
 | Binääri | Heksadesimaali | Desimaali |
