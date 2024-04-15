@@ -13,3 +13,13 @@ ISO:n OSI-malli (Open Systems Interconnection Reference Model) suunniteltiin alu
 3 | Network | Verkko | Miten reititys ja liikenteen priorisointi hoidetaan | Reititin
 2 | Datalink | Siirtoyhteys | Lähiverkkoliikenteen kehysten muodostus | Kytkin ja verkkokortit / tukiasemat
 1 | Physical | Fyysinen | Kaapelit, liittimet ja sähköiset arvot | Yleiskaapelointi (EN50173 standardi)
+
+TCP/IP-sovelluksissa ei ole tehty selkeää jakoa sovelluksen, esitystavan ja istunnon välillä, vaan ohjelmoija saa ratkaista asiat haluamallaan tavalla. Käytännössä OSI-mallin ajatukset näkyvät useimmissa käytännön ratkaisuissa.
+
+| Numero | Englanti | Suomi | Tehtävät |
+|--- | --- | --- | --- |
+4 | Application | Sovellus | Kaikki sovellukseen liittyvät ohjelmistokomponentit
+3 | Transport | Kuljetus | Pakettien muodostus, tarvittaessa kättelyt ja kuittaukset
+2 | Internet | Internet | Verkkojen välinen tietoliikenne: reititys, priorisointi ja hallinta
+1 | Link | Linkki | OSI:n siirtoyhteys ja fyysinen kerros yhdistettynä -> Ethernet
+
