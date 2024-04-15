@@ -14,6 +14,8 @@ ISO:n OSI-malli (Open Systems Interconnection Reference Model) suunniteltiin alu
 2 | Datalink | Siirtoyhteys | Lähiverkkoliikenteen kehysten muodostus | Kytkin ja verkkokortit / tukiasemat
 1 | Physical | Fyysinen | Kaapelit, liittimet ja sähköiset arvot | Yleiskaapelointi (EN50173 standardi)
 
+# TPC/IP -malli
+
 TCP/IP-sovelluksissa ei ole tehty selkeää jakoa sovelluksen, esitystavan ja istunnon välillä, vaan ohjelmoija saa ratkaista asiat haluamallaan tavalla. Käytännössä OSI-mallin ajatukset näkyvät useimmissa käytännön ratkaisuissa.
 
 | Numero | Englanti | Suomi | Tehtävät |
