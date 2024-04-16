@@ -63,8 +63,5 @@ IP-tietosähkeestä tärkeimpinä tietoina ovat vastaaanottajan ja lähettäjän
 ![TCP paketti 2](https://github.com/ElinaSa/Verkko/assets/156064412/c3e9a2c3-da0e-4616-8a5a-745c476ef091)
 
 
-
-![TCP segmentti](https://github.com/ElinaSa/Verkko/assets/156064412/e26c0fb8-676f-488d-a51d-e463c1cc7a9e)
-
 Porttinumeroiden perusteella kerrotaan mille sovellukselle data on menossa. Pakettinumerolla (segmenttinumerolla) hallitaan kuljetuskerroksen tasolla datavirran pilkkomista lähetysyksiköihin, jotka reitityksessä voivat tulla välillä hitaammin ja välillä nopeammin perille. Tästä syystä järjestys voi muuttua. Kuittauksella kerrotaan, että suurin sallittu datamäärä on otettu vastaan ja lisää saa lähettää. Ikkunakoon (windows size) avulla ilmoitetaan lähettäjälle kuinka paljon dataa pystytään sillä hetkellä ottamaan vastaan ja käsittelemään. Lipuilla ilmoitetaan erilaisia asioita, jotka liittyvät yhteyden avaamiseen ja sulkemiseen. 
 
