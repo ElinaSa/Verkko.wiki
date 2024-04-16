@@ -84,6 +84,13 @@ Esim. pienin mahdollinen verkko sisältää kaksi konetta tai laitetta, verkon o
 
 
 Kuvan linkkiverkko yhdistää kodin ja pienyrityksen verkon operaattorin verkkoon. Verkon osoite on `83.124.66.4`, ensimmäisen koneen (operaattorin reitittimen liitynnän) osoite `83.124.66.5`ja oman reitittimen **WAN-liitynnän** (Wide Area Network -> internet) IP-osoite `83.124.66.6`. Linkkiverkon broadcast-osoite on `83.124.66.7`. Linkkiverkon laitteiden käyttämä maski on `/30`, joka olisi desimaalimuodossa `255.255.255.252`.
+Konemäärältään pieniä C-luokan verkkoja voidaan yhdistää maskia muuttamalla suuremmiksi verkoiksi. Yhdistäminen pitää aina aloittaa ensimmäisestä verkosta, jotta se onnistuu. Kuvassa on yhdistetty C-luokan osoitesarjat `192.168.0.0` ja `192.168.1.0` toisiinsa käyttämällä 23 bitin verkkopeitettä `23`, joka olisi desimaalimuodossa `255.255.254.0`.
+
+![Luokkien yhdistäminen drawio](https://github.com/ElinaSa/Verkko/assets/156064412/1350a7af-1c6a-4aec-87a6-7311f7ab7ba3)
+
+Yhdistetyn verkon ensimmäinen käyttökelpoine osoite on `192.168.0.1`ja se on perinteisellä tavalla annettu reitittimen lähiverkkoliitynnän (LAN interface) osoitteeksi. Viimeinen käyttökelpoinen osoite on `192.168.1.254`. Verkon osoite on `192.168.0.0`ja broadcast-osoite `192.168.1.255`
+
+> :warning: Jotkin järjestelmät eivä osaa käyttää C-luokan alkuperäisiä broadcast-osoitteita. Esim `192.168.0.255`on täysin laillinen osoite, mutta vanhoissa Windows-koneissa saa virheilmoituksen , jos koneelle antaa tämän osoitteen.
 
 ### Luokalliset ja luokattomat osoitteet
 Alun perin IP-osoitteiden yhteydessä ei käytetty maskeja lainkaan (Class based addressing scheme). IP-osoitteet jaettiin osoiteluokkiin:
