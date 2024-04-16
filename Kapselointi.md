@@ -32,3 +32,9 @@ Kuljetuskerroksella valittavissa on kaksi eri protokollaa. **TCP** (Transmission
 
 Kun halutaan lähettää lyhyitä viestejä, joiden perillemenoa ei tarvitse varmistaa, käytetään **UDP**-protokollaa (User Datagram Protocol). Se on ns. yhteydetön protokolla, jossa datan lähettämisestä ei sovita erikseen. Se vain lähetetään vastaanottajalle. Myöskään mitään kuittausmekanismeja tai pakettien uudelleen järjestämistä ei tehdä. DNS-palvelin on esimerkki tätä protokollaa käyttävästä sovelluksesta. Lähetetään lyhyitä kysymyksiä ja saadaan lyhyitä vastauksia.
 
+# Kapselointi
+Verkkokeskeisten (Network Centric) sovellusten suunnitteluun ja ohjelmointiin liittyy olennaisesti kapselointi (encapsulation). Siinä sovelluksen datasiirtoon osallistuvat komponentit käsittelevät ainoastaan omaan toimintaansa liittyviä tietoja lukematta tai muuttamatta kaikkea siirrettävää dataa. TCP/IP -mallin mukainen kapselointi kuvataan yleensä seuraavasti:
+
+![Kapselointi drawio](https://github.com/ElinaSa/Verkko/assets/156064412/4262a085-4290-47e5-bdc5-5eeb1482ea88)
+
+Sovellus haluaa lähettää dataa. 
