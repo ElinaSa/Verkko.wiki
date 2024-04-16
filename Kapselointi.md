@@ -47,7 +47,10 @@ Kun data tulee vastaanottavalle laitteelle verkkokortti lukee Ethernet-kehyksen 
 
 ![Ethernet](https://github.com/ElinaSa/Verkko/assets/156064412/66052c94-8488-4663-9b68-276bc3eb4f17)
 
+Ethernet-kehys alkaa ns. tahdistuskuviolla, jonka tarkoituksena on kertoa, että kyseessä on kokonaisen kehyksen alku, eikä esim. viallinen kehys. Siinä on vuorotellen 1- ja 0-bittejä tietty määrä. Seuraava tieto on vastaanottavan koneen fyysinen osoite. Ethernetissä tämä MAC-osoite on 48 bittiä pitkä. 24 ensimmäistä bittiä on valmistajatunnus ja loput verkkokortin 24 bittiä pitkä sarjanumero. Esitystapana heksadesimaalinumerot. DSAP ja SSAP ovat numerokoodeja, jotka kertovat mitä verkkokerroksen protokollaa Ethernet-kehys kuljettaa. Nykyisin se on lähes poikkeuksetta IP-protokolla. Nykyaikana DSAP ja SSAP sisältävät saman numeron.
 
 ## IP-datagrammi
+
+https://raseko.sharepoint.com/:i:/s/Tivi20OASyksy22/Ec-BzoPOWepOpZeDJJZlRwABnzO4P2QM-LG3pYLDZmivRQ?e=mTA4Zz
 
 ## TCP-segmentti
