@@ -45,6 +45,9 @@ Kun data tulee vastaanottavalle laitteelle verkkokortti lukee Ethernet-kehyksen 
 
 ## Ethernet-kehys
 
+![Ethernet](https://github.com/ElinaSa/Verkko/assets/156064412/66052c94-8488-4663-9b68-276bc3eb4f17)
+
+
 ## IP-datagrammi
 
 ## TCP-segmentti
