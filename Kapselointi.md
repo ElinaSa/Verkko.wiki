@@ -57,4 +57,10 @@ Ethernet-kehys alkaa ns. tahdistuskuviolla, jonka tarkoituksena on kertoa, että
 (Opettajan jakama kuva kopioitu Teamsin chatistä.)
 
 IP-tietosähkeestä tärkeimpinä tietoina ovat vastaaanottajan ja lähettäjän loogiset (IP) osoitteet. Internetin luonteesta johtuen paketit voivat saapua perille eri järjestyksessä kuin ne on lähetetty. Tästä syystä paketit on numeroitu, jolloin ne voidaan järjestää oikeaan järjestykseen vastaanottopäässä. Pitkissä datasiirroissa saatetaan joutua pilkkomaan dataa pienempiin yksiköihin matkan varrella. Reitittimet huolehtivat tästä. Lippujen avulla ilmoitetaan pilkkomisesta ja lähettäjä voi myös kieltää sen lippujen avulla. **TTL** (Time To Live) määrittelee kuinka monen reitittimen yli paketti saa kulkea. Tämä mekanismi estää virheellisen osoitteen omaavien pakettien loputtoman kiertämisen internetin reitittimien välillä. Windows-koneissa oletus on 128. Seuraavan tason protokolla on numerokoodi, joka kertoo, mitä IP-datagrammi kuljettaa sisällään. Yleensä se on TCP tai UDP. Ping-komentoa käytettäessä se olisi **ICMP** (Internet Control Message Protocol).
+
 ## TCP-segmentti
+
+![TCP segmentti](https://github.com/ElinaSa/Verkko/assets/156064412/e26c0fb8-676f-488d-a51d-e463c1cc7a9e)
+
+Porttinumeroiden perusteella kerrotaan mille sovellukselle data on menossa. Pakettinumerolla (segmenttinumerolla) hallitaan kuljetuskerroksen tasolla datavirran pilkkomista lähetysyksiköihin, jotka reitityksessä voivat tulla välillä hitaammin ja välillä nopeammin perille. Tästä syystä järjestys voi muuttua. Kuittauksella kerrotaan, että suurin sallittu datamäärä on otettu vastaan ja lisää saa lähettää. Ikkunakoon (windows size) avulla ilmoitetaan lähettäjälle kuinka paljon dataa pystytään sillä hetkellä ottamaan vastaan ja käsittelemään. Lipuilla ilmoitetaan erilaisia asioita, jotka liittyvät yhteyden avaamiseen ja sulkemiseen. 
+
