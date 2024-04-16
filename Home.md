@@ -76,22 +76,6 @@ Desimaalimaski | 255 | 255 | 255 | 0
 
 Maskin tarkoituksena on kertoa, kuinka monta bittiä osoitteesta kuuluu verkko-osaan. Windowsissa on perinteisesti suosittu tapaa, jossa muutetaan bittimaski desimaaliluvuksi okteteittain. Muissa käyttöjärjestelmissä kerrotaan yksinkertaisesti montako bittiä kuuluu verkko-osaan. Maskissa pitää aina olla katkeamaton 1-bittien ketju, jota seuraa katkeamaton 0-bittien ketju.
 
-Useimmissa tapauksissa ja varsinkin yksityisiä osoitteita käyttäessä maskit tehdään kokonaisista okteteista tyyliin `/8`, `/16` tai `/24`. Julkisia osoitteita käytettäessä ei ole varaa tuhlata, siksi maskit voivat olla muunkin mittaisia.
-
-Esim. pienin mahdollinen verkko sisältää kaksi konetta tai laitetta, verkon osoitteen ja broadcast-osoitteen. Tällainen verkko muodostetaan yrityksen tai kodin reitittimen ja operaattorin reitittimen välille:
-
-![Kotiverkon perusrakenne drawio](https://github.com/ElinaSa/Verkko/assets/156064412/892c8765-a855-4136-a126-8d9d67e902fd)
-
-
-Kuvan linkkiverkko yhdistää kodin ja pienyrityksen verkon operaattorin verkkoon. Verkon osoite on `83.124.66.4`, ensimmäisen koneen (operaattorin reitittimen liitynnän) osoite `83.124.66.5`ja oman reitittimen **WAN-liitynnän** (Wide Area Network -> internet) IP-osoite `83.124.66.6`. Linkkiverkon broadcast-osoite on `83.124.66.7`. Linkkiverkon laitteiden käyttämä maski on `/30`, joka olisi desimaalimuodossa `255.255.255.252`.
-Konemäärältään pieniä C-luokan verkkoja voidaan yhdistää maskia muuttamalla suuremmiksi verkoiksi. Yhdistäminen pitää aina aloittaa ensimmäisestä verkosta, jotta se onnistuu. Kuvassa on yhdistetty C-luokan osoitesarjat `192.168.0.0` ja `192.168.1.0` toisiinsa käyttämällä 23 bitin verkkopeitettä `23`, joka olisi desimaalimuodossa `255.255.254.0`.
-
-![Luokkien yhdistäminen drawio](https://github.com/ElinaSa/Verkko/assets/156064412/1350a7af-1c6a-4aec-87a6-7311f7ab7ba3)
-
-Yhdistetyn verkon ensimmäinen käyttökelpoine osoite on `192.168.0.1`ja se on perinteisellä tavalla annettu reitittimen lähiverkkoliitynnän (LAN interface) osoitteeksi. Viimeinen käyttökelpoinen osoite on `192.168.1.254`. Verkon osoite on `192.168.0.0`ja broadcast-osoite `192.168.1.255`
-
-> :warning: Jotkin järjestelmät eivä osaa käyttää C-luokan alkuperäisiä broadcast-osoitteita. Esim `192.168.0.255`on täysin laillinen osoite, mutta vanhoissa Windows-koneissa saa virheilmoituksen , jos koneelle antaa tämän osoitteen.
-
 ### Luokalliset ja luokattomat osoitteet
 Alun perin IP-osoitteiden yhteydessä ei käytetty maskeja lainkaan (Class based addressing scheme). IP-osoitteet jaettiin osoiteluokkiin:
 
@@ -108,6 +92,21 @@ E | 240.0.0.0 - 254.255.255.255 | Kokeilut ja protokollakehitys
 Luokallisten osoitteiden ongelmana on joko liian suuri tai liian pieni konemäärä verkkoa kohden. Tästä syystä siirryttiin  käyttämään erillistä maskia, joka mahdollistaa vapaan verkko- ja koneosan muodostamisen. Menetelmään viitataan usein termillä **CIDR** (Classless Inter Domain Routing).
 
 IP-osoite tarvitaan myös pelkälle verkolle ilman koneita. Se osoite, jossa koneosassa on pelkästään 0-bittejä on verkon osoite. Lisäksi tarvitaan yhteinen osoite verkon kaikille koneille. Sitä kutsutaan levitysosoitteeksi (broadcast). osoite, jossa kaikki konebitit ovat 1-bittejä, on verkon levitysosoite. Esim. luokan verkossa `192.168.253.0`on verkon osoite. `192.168.253.255` osoitteeseen lähetetty viesti menee verkon kaikille koneille. Tarkkaan ottaen tämä on ns. suunnattu levitysviesti (direct broadcast). Yleislevitysviesti käyttää osoitteena `255.255.255.255`-osoitetta. Kun kone etsii DHPC-palvelinta, se käyttää tätä osoitetta, koska sillä ei ole vielä mitään tietoja verkosta, jossa se on.
+
+Useimmissa tapauksissa ja varsinkin yksityisiä osoitteita käyttäessä maskit tehdään kokonaisista okteteista tyyliin `/8`, `/16` tai `/24`. Julkisia osoitteita käytettäessä ei ole varaa tuhlata, siksi maskit voivat olla muunkin mittaisia.
+
+Esim. pienin mahdollinen verkko sisältää kaksi konetta tai laitetta, verkon osoitteen ja broadcast-osoitteen. Tällainen verkko muodostetaan yrityksen tai kodin reitittimen ja operaattorin reitittimen välille:
+
+![Kotiverkon perusrakenne drawio](https://github.com/ElinaSa/Verkko/assets/156064412/892c8765-a855-4136-a126-8d9d67e902fd)
+
+Kuvan linkkiverkko yhdistää kodin ja pienyrityksen verkon operaattorin verkkoon. Verkon osoite on `83.124.66.4`, ensimmäisen koneen (operaattorin reitittimen liitynnän) osoite `83.124.66.5`ja oman reitittimen **WAN-liitynnän** (Wide Area Network -> internet) IP-osoite `83.124.66.6`. Linkkiverkon broadcast-osoite on `83.124.66.7`. Linkkiverkon laitteiden käyttämä maski on `/30`, joka olisi desimaalimuodossa `255.255.255.252`.
+Konemäärältään pieniä C-luokan verkkoja voidaan yhdistää maskia muuttamalla suuremmiksi verkoiksi. Yhdistäminen pitää aina aloittaa ensimmäisestä verkosta, jotta se onnistuu. Kuvassa on yhdistetty C-luokan osoitesarjat `192.168.0.0` ja `192.168.1.0` toisiinsa käyttämällä 23 bitin verkkopeitettä `23`, joka olisi desimaalimuodossa `255.255.254.0`.
+
+![Luokkien yhdistäminen drawio](https://github.com/ElinaSa/Verkko/assets/156064412/1350a7af-1c6a-4aec-87a6-7311f7ab7ba3)
+
+Yhdistetyn verkon ensimmäinen käyttökelpoine osoite on `192.168.0.1`ja se on perinteisellä tavalla annettu reitittimen lähiverkkoliitynnän (LAN interface) osoitteeksi. Viimeinen käyttökelpoinen osoite on `192.168.1.254`. Verkon osoite on `192.168.0.0`ja broadcast-osoite `192.168.1.255`
+
+> :warning: Jotkin järjestelmät eivä osaa käyttää C-luokan alkuperäisiä broadcast-osoitteita. Esim `192.168.0.255`on täysin laillinen osoite, mutta vanhoissa Windows-koneissa saa virheilmoituksen , jos koneelle antaa tämän osoitteen.
 
 ### Julkiset ja yksityiset osoitteet
 Julkisilla IP-osoitteilla voi käyttää suoraan internet-liikenteessä. Käytettävät IP-osoitteet on ostettava ja rekisteröitävä. Koska julkisten IPv4-osoitteiden pelättiin loppuvan määriteltiin IPv6-standardi, jossa osoitteen pituus on 128 bittiä ja johon sisältyy suoraan MAC-osoite. Yksityisiä IP-osoitteita puolestaan ei voi käyttää internet-liikenteessä, eikä kukaan voi rekisteröidä niitä itselleen. Yksityiset IP-osoitteet eli ns. intranet-osoitteet ilmenevät seuraavasta taulukosta:
