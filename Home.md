@@ -83,7 +83,7 @@ Esim. pienin mahdollinen verkko sisältää kaksi konetta tai laitetta, verkon o
 ![Kotiverkon perusrakenne drawio](https://github.com/ElinaSa/Verkko/assets/156064412/892c8765-a855-4136-a126-8d9d67e902fd)
 
 
-Kuvan linkkiverkko yhdistää kodin ja pienyrityksen verkon operaattorin verkkoon. Verkon osoite on `83.124.66.4`, ensimmäisen koneen (operaattorin reitittimen liitynnän) osoite `83.124.66.5`ja oman reitittimen **WAN-liitynnän** (Wide Area Network -> internet) IP-osoite `83.124.66.6`. Linkkiverkon broadcast-osoite on `83.124.66.7`. Linkkiverkon laitteiden käyttämä maski on `30`, joka olisi desimaalimuodossa `255.255.255.252
+Kuvan linkkiverkko yhdistää kodin ja pienyrityksen verkon operaattorin verkkoon. Verkon osoite on `83.124.66.4`, ensimmäisen koneen (operaattorin reitittimen liitynnän) osoite `83.124.66.5`ja oman reitittimen **WAN-liitynnän** (Wide Area Network -> internet) IP-osoite `83.124.66.6`. Linkkiverkon broadcast-osoite on `83.124.66.7`. Linkkiverkon laitteiden käyttämä maski on `/30`, joka olisi desimaalimuodossa `255.255.255.252`.
 
 ### Luokalliset ja luokattomat osoitteet
 Alun perin IP-osoitteiden yhteydessä ei käytetty maskeja lainkaan (Class based addressing scheme). IP-osoitteet jaettiin osoiteluokkiin:
