@@ -51,7 +51,6 @@ Ethernet-kehys alkaa ns. tahdistuskuviolla, jonka tarkoituksena on kertoa, että
 
 ## IP-datagrammi
 
-![image](https://github.com/ElinaSa/Verkko/assets/156064412/471fafbf-66a2-45af-972c-415fcfc151a1)
 
 ![IP-paketti](https://github.com/ElinaSa/Verkko/assets/156064412/c596f96a-f57d-456a-807d-8b6ede9d9656)
 
