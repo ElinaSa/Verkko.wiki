@@ -34,18 +34,18 @@ Suuremmissa organisaatioissa saattaa olla useita reitittimien erottamia lähiver
 ## Reititys
 Koneen paikallisessa lähiverkossa käymä liikenne perustuu fyysisiin osoitteisiin eli ns. **MAC-osoitteisiin (Media Access Control)**. Kun työasema haluaa muodostaa yhteyden palvelimeen selvitetään ensin, mitä IP-osoitetta palvelin käyttää. Yleensä tieto saadaan DNS-palvelimelta. 
 
-### Reititys -koneet  samassa verkossa
+### Reititys - koneet  samassa verkossa
 Seuraavaksi selvitetään kuuluvatko työasema ja palvelin samaan lähiverkkoon. se tehdään vertaamalla omaa IP-osoitetta ja maskia palvelimen IP-osoitteeseen. Jos verkko-osat molemmissa osoitteissa ovat samat, molemmat koneet kuuluvat samaan lähiverkkoon ja ne voivat keskustella keskenään.
 
 Esim. halutaan muodostaa yhteys tietokantapalvelimeen `sql1.starsoft.intra`:
 1. Katsotaan omista IP-asetuksista DNS-palvelimen IP-osoite ja kysytään siltä palvelimen IP-osoitetta
 2. DNS-palvelin vastaa, että tietokantapalvelin löytyy IP-osoitteesta `192.168.253.10` (.10 on keksitty osoite)
 3. Saatua osoitetta verrataan omaan osoitteeseen `192.168.253.50/24`. Siinä 24 ensimmäistä bittiä kuuluu samaan osoitteen verkko-osaan, jolloin verkoksi tulee `192.168.253.0`eli kolme ensimmäistä pisteiden erottamaa **oktettia** muodostavat verkko-osan, viimeisen oktetin jäädessä koneen osoitteeksi ko. verkon sisällä. Jos oma maski (24) yhdistetään palvelimen osoitteeseen, sillä on sama verkko-osa. Tästä päätellään, että molemmat koneet sijaitsevat samassa lähiverkossa (Local Area Network, LAN).
-4. Koska koneet ovat samassa verkossa pitää selvittää palvelimen MAC-osoite. Se saadaan selville **Address Resolution Protocol**:n avulla lähettämällä ns. ARP-kysely kaikille lähiverkon koneille "192.168.196.10 kerro MAC-osoitteesi". Kone jolla on tuo osoite, vastaa ja kertoo oman MAC-osoitteensa tyyliin "192.168.196.10 on A0-00-5D-36-FF-D2"
+4. Koska koneet ovat samassa verkossa pitää selvittää palvelimen MAC-osoite. Se saadaan selville **Address Resolution Protocol**:n avulla lähettämällä ns. ARP-kysely kaikille lähiverkon koneille "192.168.1253.10 kerro MAC-osoitteesi". Kone jolla on tuo osoite, vastaa ja kertoo oman MAC-osoitteensa tyyliin "192.168.253.10 on A0-00-5D-36-FF-D2"
 5. Työasema tallentaa tämän tiedon omaan ARP-välimuistiinsa (Windows-koneessa 4 min. ajaksi).
 6. Työasema lähettää viestin tähän osoitteeseen, jonka lähiverkon kytkin välittää oikeaan kaapeliin.
 
-### Reititys -koneet eri verkossa
+### Reititys - koneet eri verkossa
 Silloin kuin palvelin ja työasema sijaitsevat eri verkoissa liikenne menee perille loogisten eli IP-osoitteiden perusteella. Myös MAC-osoite tarvitaan, mutta nyt selvitetään lähimmän reitittimen (Next Hop Router) MAC-osoite. Esim. halutaan lukea iltalehden uutiset: 
 
 1. Haetaan DNS-palvelimelta www.iltalehti.fi:n IP-osoite `13.33.243.70`
@@ -67,7 +67,7 @@ Oktetilla tarkoitetaan 8 bitin muodostamaa kuviota (bit pattern). Kyseessä on b
 
 Binääriluvut ovat 2:n potensseja, esim. `1011 0011` luetaan oikealta vasemmalle 1 x 2<sup>0</sup> + 1 x 2<sup>1</sup> + 0 x 2<sup>2</sup> + 0 x 2<sup>3</sup> + 1 x 2<sup>4</sup> + 1 x 2<sup>5</sup> + 0 x 2<sup>6</sup> + 1 x 2<sup>7</sup> = 1 + 2 + 0 + 16 + 32 + 128 = 179
 
-Osoite tai peite | 1. oktetti | 2. oktetti | 3. oktetti | 4. oktetti
+| Osoite tai peite | 1. oktetti | 2. oktetti | 3. oktetti | 4. oktetti |
 | --- | --- | --- | --- | --- |
 Desimaali osoite (dot notation) | 179 | 123 | 65 | 100
 Binääriosoite | 1011 0011 | 0111 1011 | 0100 0001 | 0110 0100 
@@ -89,7 +89,7 @@ E | 240.0.0.0 - 254.255.255.255 | Kokeilut ja protokollakehitys
 
 (D- ja E-luokat voimme käytännössä unohtaa. A, B ja C -luokilla on meille jotain merkitystä.)
 
-Luokallisten osoitteiden ongelmana on joko liian suuri tai liian pieni konemäärä verkkoa kohden. Tästä syystä siirryttiin  käyttämään erillistä maskia, joka mahdollistaa vapaan verkko- ja koneosan muodostamisen. Menetelmään viitataan usein termillä CIDR (Classless Inter Domain Routing).
+Luokallisten osoitteiden ongelmana on joko liian suuri tai liian pieni konemäärä verkkoa kohden. Tästä syystä siirryttiin  käyttämään erillistä maskia, joka mahdollistaa vapaan verkko- ja koneosan muodostamisen. Menetelmään viitataan usein termillä **CIDR** (Classless Inter Domain Routing).
 
 IP-osoite tarvitaan myös pelkälle verkolle ilman koneita. Se osoite, jossa koneosassa on pelkästään 0-bittejä on verkon osoite. Lisäksi tarvitaan yhteinen osoite verkon kaikille koneille. Sitä kutsutaan levitysosoitteeksi (broadcast). osoite, jossa kaikki konebitit ovat 1-bittejä, on verkon levitysosoite. Esim. luokan verkossa `192.168.253.0`on verkon osoite. `192.168.253.255` osoitteeseen lähetetty viesti menee verkon kaikille koneille. Tarkkaan ottaen tämä on ns. suunnattu levitysviesti (direct broadcast). Yleislevitysviesti käyttää osoitteena `255.255.255.255`-osoitetta. Kun kone etsii DHPC-palvelinta, se käyttää tätä osoitetta, koska sillä ei ole vielä mitään tietoja verkosta, jossa se on.
 
